@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <title>Gestão de Estoque</title>
+</head>
+<body>
+    <header class="page-header">
+        <p class="eyebrow">CONTROLE DE ESTOQUE</p>
+        <h1>Gestão de Estoque</h1>
+        <p>Cadastre produtos e registre suas movimentações.</p>
+    </header>
+
+    <main class="app-shell">
+        <nav class="tabs" role="tablist" aria-label="Operações de estoque">
+            <button class="tab-button" id="tabCadastro" type="button" role="tab"
+                aria-selected="true" aria-controls="painelCadastro">Cadastro</button>
+            <button class="tab-button" id="tabEntrada" type="button" role="tab"
+                aria-selected="false" aria-controls="painelEntrada" tabindex="-1">Entrada</button>
+            <button class="tab-button" id="tabSaida" type="button" role="tab"
+                aria-selected="false" aria-controls="painelSaida" tabindex="-1">Saída</button>
+            <button class="tab-button" id="tabRemocao" type="button" role="tab"
+                aria-selected="false" aria-controls="painelRemocao" tabindex="-1">Remoção</button>
+            <button class="tab-button" id="tabRelatorio" type="button" role="tab"
+                aria-selected="false" aria-controls="painelRelatorio" tabindex="-1">Movimentações</button>
+        </nav>
+
+        <section class="tab-panel" id="painelCadastro" role="tabpanel" aria-labelledby="tabCadastro">
+            <h2>Cadastrar produto</h2>
+            <form id="formCadastro" class="form-grid">
+                <label class="field" for="produto">
+                    <span>Nome do produto</span>
+                    <input type="text" id="produto" name="nome" maxlength="100" required autocomplete="off">
+                </label>
+                <label class="field" for="qtdCadastro">
+                    <span>Quantidade inicial <small>(opcional)</small></span>
+                    <input type="number" id="qtdCadastro" name="quantidade" min="0" step="1" placeholder="Ex.: 5">
+                </label>
+                <label class="field" for="responsaveis">
+                    <span>Responsável</span>
+                    <select name="responsavel" id="responsaveis" required>
+                        <option value="">Carregando responsáveis...</option>
+                    </select>
+                </label>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Cadastrar produto</button>
+                </div>
+            </form>
+            <p class="feedback" id="resultadoCadastro" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tab-panel" id="painelEntrada" role="tabpanel" aria-labelledby="tabEntrada" hidden>
+            <h2>Registrar entrada</h2>
+            <p class="panel-description">Selecione o produto e informe uma quantidade maior que zero.</p>
+            <form id="formEntrada" class="form-grid">
+                <label class="field" for="produtoEntrada">
+                    <span>Produto</span>
+                    <select id="produtoEntrada" name="produto" required>
+                        <option value="">Carregando produtos...</option>
+                    </select>
+                </label>
+                <label class="field" for="qtdEntrada">
+                    <span>Quantidade</span>
+                    <input type="number" id="qtdEntrada" name="quantidade" min="1" step="1" required>
+                </label>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Registrar entrada</button>
+                </div>
+            </form>
+            <p class="feedback" id="resultadoEntrada" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tab-panel" id="painelSaida" role="tabpanel" aria-labelledby="tabSaida" hidden>
+            <h2>Registrar saída</h2>
+            <p class="panel-description">A quantidade não pode ser maior que o estoque disponível.</p>
+            <form id="formSaida" class="form-grid">
+                <label class="field" for="produtoSaida">
+                    <span>Produto</span>
+                    <select id="produtoSaida" name="produto" required>
+                        <option value="">Carregando produtos...</option>
+                    </select>
+                </label>
+                <label class="field" for="qtdSaida">
+                    <span>Quantidade</span>
+                    <input type="number" id="qtdSaida" name="quantidade" min="1" step="1" required>
+                </label>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Registrar saída</button>
+                </div>
+            </form>
+            <p class="feedback" id="resultadoSaida" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tab-panel" id="painelRemocao" role="tabpanel" aria-labelledby="tabRemocao" hidden>
+            <h2>Remover produto</h2>
+            <p class="panel-description">Só é possível remover produtos sem movimentações de estoque.</p>
+            <form id="formRemocao" class="form-grid">
+                <label class="field" for="produtoRemocao">
+                    <span>Produto</span>
+                    <select id="produtoRemocao" name="produto" required>
+                        <option value="">Carregando produtos...</option>
+                    </select>
+                </label>
+                <div class="form-actions">
+                    <button class="button button-danger" type="submit">Remover produto</button>
+                </div>
+            </form>
+            <p class="feedback" id="resultadoRemocao" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tab-panel" id="painelRelatorio" role="tabpanel" aria-labelledby="tabRelatorio" hidden>
+            <h2>Relatório de movimentações</h2>
+            <p class="panel-description">Selecione um produto para consultar ou remover uma movimentação.</p>
+            <label class="field report-product" for="produtoRelatorio">
+                <span>Produto</span>
+                <select id="produtoRelatorio" name="produto">
+                    <option value="">Selecione um produto...</option>
+                </select>
+            </label>
+            <p class="feedback" id="resultadoRelatorio" role="status" aria-live="polite"></p>
+            <ol class="movement-list" id="listaMovimentacoes">
+                <li class="empty-state">Selecione um produto para ver as movimentações.</li>
+            </ol>
+        </section>
+
+        <section class="stock-section" aria-labelledby="tituloEstoque">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ESTOQUE ATUAL</p>
+                    <h2 id="tituloEstoque">Produtos cadastrados</h2>
+                </div>
+                <button class="button button-secondary" id="atualizarProdutos" type="button">Atualizar lista</button>
+            </div>
+            <p class="feedback" id="resultadoLista" role="status" aria-live="polite"></p>
+            <ul class="product-list" id="listaProdutos">
+                <li class="empty-state">Carregando produtos...</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="./scripts/scripts.js"></script>
+</body>
+</html>
